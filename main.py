@@ -408,24 +408,21 @@ class MBTITestApp(QMainWindow):
         super().__init__()
         self.setWindowTitle("MBTI 性格测试")
         self.setFixedSize(900, 700)
-        self.setStyleSheet("background-color: transparent;")
         
         self.scores = {"E": 0, "I": 0, "S": 0, "N": 0, 
                        "T": 0, "F": 0, "J": 0, "P": 0}
         self.current_question = 0
         
-        self.central_widget = QWidget()
+        self.central_widget = PurpleGradientWidget(self)
         self.setCentralWidget(self.central_widget)
         
         self.main_layout = QVBoxLayout(self.central_widget)
-        self.main_layout.setContentsMargins(0, 0, 0, 0)
-        
-        self.gradient_bg = PurpleGradientWidget(self)
-        self.gradient_bg.setGeometry(0, 0, 900, 700)
+        self.main_layout.setContentsMargins(40, 40, 40, 40)
         
         self.stack_widget = QWidget()
+        self.stack_widget.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
         self.stack_layout = QVBoxLayout(self.stack_widget)
-        self.stack_layout.setContentsMargins(40, 40, 40, 40)
+        self.stack_layout.setContentsMargins(0, 0, 0, 0)
         self.main_layout.addWidget(self.stack_widget)
         
         self.show_welcome_page()
@@ -434,6 +431,7 @@ class MBTITestApp(QMainWindow):
         self.clear_layout(self.stack_layout)
         
         welcome_container = QWidget()
+        welcome_container.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
         welcome_layout = QVBoxLayout(welcome_container)
         welcome_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
         welcome_layout.setSpacing(30)
@@ -501,6 +499,7 @@ class MBTITestApp(QMainWindow):
         question = MBTI_QUESTIONS[self.current_question]
         
         question_container = QWidget()
+        question_container.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
         question_layout = QVBoxLayout(question_container)
         question_layout.setSpacing(30)
         
@@ -588,6 +587,7 @@ class MBTITestApp(QMainWindow):
         """)
         
         result_container = QWidget()
+        result_container.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
         result_layout = QVBoxLayout(result_container)
         result_layout.setSpacing(20)
         result_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
