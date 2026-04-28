@@ -567,6 +567,7 @@ class MBTITestApp(QMainWindow):
         
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
+        scroll.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
         scroll.setStyleSheet("""
             QScrollArea {
                 background: transparent;
@@ -831,6 +832,11 @@ class MBTITestApp(QMainWindow):
             child = layout.takeAt(0)
             if child.widget():
                 child.widget().deleteLater()
+            elif child.layout():
+                self.clear_layout(child.layout())
+                child.layout().deleteLater()
+            elif child.spacerItem():
+                pass
 
 def main():
     app = QApplication(sys.argv)
